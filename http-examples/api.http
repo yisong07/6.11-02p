@@ -1,0 +1,308 @@
+### 短视频脚本分镜协作与拍摄交付运营结算复核 API
+
+### 基础 URL
+@baseUrl = http://localhost:8080/api/v1
+
+### 脚本段落 API
+
+### 创建脚本段落
+POST {{baseUrl}}/script-paragraphs
+Content-Type: application/json
+
+{
+  "code": "SP-NEW-001",
+  "name": "新产品介绍段落",
+  "status": "pending",
+  "responsible": "张策划",
+  "deadline": "2026-06-15",
+  "source_channel": "抖音官方",
+  "risk_level": "low"
+}
+
+### 获取脚本段落列表
+GET {{baseUrl}}/script-paragraphs?page=1&limit=10&status=pending
+
+### 获取单个脚本段落
+GET {{baseUrl}}/script-paragraphs/1
+
+### 更新脚本段落
+PUT {{baseUrl}}/script-paragraphs/1
+Content-Type: application/json
+
+{
+  "name": "更新后的段落名称",
+  "status": "processing",
+  "risk_level": "medium"
+}
+
+### 删除脚本段落
+DELETE {{baseUrl}}/script-paragraphs/1
+
+### 状态流转
+POST {{baseUrl}}/script-paragraphs/status-transition
+Content-Type: application/json
+
+{
+  "entity_type": "script_paragraph",
+  "entity_id": 1,
+  "new_status": "completed",
+  "reason": "拍摄完成",
+  "operator": "张策划"
+}
+
+### 分镜卡 API
+
+### 创建分镜卡
+POST {{baseUrl}}/storyboard-cards
+Content-Type: application/json
+
+{
+  "code": "SBC-NEW-001",
+  "name": "新产品分镜卡",
+  "status": "pending",
+  "responsible": "李导演助理",
+  "source_channel": "内部策划",
+  "risk_level": "low",
+  "conclusion": ""
+}
+
+### 获取分镜卡列表
+GET {{baseUrl}}/storyboard-cards?page=1&limit=10
+
+### 从脚本段落拆分分镜卡
+POST {{baseUrl}}/storyboard-cards/split
+Content-Type: application/json
+
+{
+  "script_paragraph_id": 1,
+  "operator": "李导演助理",
+  "reason": "需要细化分镜"
+}
+
+### 拍摄场次 API
+
+### 创建拍摄场次
+POST {{baseUrl}}/scenes
+Content-Type: application/json
+
+{
+  "code": "SC-NEW-001",
+  "name": "新产品展示场次",
+  "status": "pending",
+  "responsible": "王统筹",
+  "risk_level": "low",
+  "conclusion": "",
+  "review_note": ""
+}
+
+### 获取拍摄场次列表
+GET {{baseUrl}}/scenes?page=1&limit=10
+
+### 道具清单 API
+
+### 创建道具清单
+POST {{baseUrl}}/prop-lists
+Content-Type: application/json
+
+{
+  "code": "PL-NEW-001",
+  "name": "新产品道具清单",
+  "status": "pending",
+  "responsible": "王统筹",
+  "conclusion": "",
+  "review_note": "",
+  "version": 1
+}
+
+### 获取道具清单列表
+GET {{baseUrl}}/prop-lists?page=1&limit=10
+
+### 演员档期 API
+
+### 创建演员档期
+POST {{baseUrl}}/actor-schedules
+Content-Type: application/json
+
+{
+  "code": "AS-NEW-001",
+  "name": "主演档期安排",
+  "status": "pending",
+  "responsible": "孙导演助理",
+  "review_note": "",
+  "version": 1,
+  "amount": 5000
+}
+
+### 获取演员档期列表
+GET {{baseUrl}}/actor-schedules?page=1&limit=10
+
+### 交付片段 API
+
+### 创建交付片段
+POST {{baseUrl}}/delivery-clips
+Content-Type: application/json
+
+{
+  "code": "DC-NEW-001",
+  "name": "新产品交付片段",
+  "status": "pending",
+  "responsible": "张策划",
+  "version": 1,
+  "amount": 1000,
+  "evidence": ""
+}
+
+### 获取交付片段列表
+GET {{baseUrl}}/delivery-clips?page=1&limit=10
+
+### 补拍请求 API
+
+### 创建补拍请求
+POST {{baseUrl}}/reshoot-requests
+Content-Type: application/json
+
+{
+  "code": "RR-NEW-001",
+  "name": "新产品补拍请求",
+  "status": "pending",
+  "responsible": "李导演助理",
+  "amount": 500,
+  "evidence": ""
+}
+
+### 获取补拍请求列表
+GET {{baseUrl}}/reshoot-requests?page=1&limit=10
+
+### 短视频记录 API
+
+### 创建短视频记录
+POST {{baseUrl}}/short-video-records
+Content-Type: application/json
+
+{
+  "code": "SVR-NEW-001",
+  "name": "新产品短视频",
+  "status": "pending",
+  "responsible": "张策划",
+  "evidence": ""
+}
+
+### 获取短视频记录列表
+GET {{baseUrl}}/short-video-records?page=1&limit=10
+
+### 统计聚合 API
+
+### 获取分镜完成率（含分项解释）
+GET {{baseUrl}}/statistics/completion-rate
+
+### 获取优先级计算结果
+GET {{baseUrl}}/statistics/priority?entity_type=script_paragraph&entity_id=1
+
+### 异常检测 API
+
+### 检测道具异常
+GET {{baseUrl}}/anomaly/detect?entity_type=prop_list&threshold=0.3
+
+### 检测演员档期冲突
+GET {{baseUrl}}/anomaly/detect?entity_type=actor_schedule&threshold=0.2
+
+### 检测归档阻塞
+GET {{baseUrl}}/anomaly/archive-blocking?entity_type=script_paragraph&entity_id=1
+
+### 批量导入预检 API
+
+### 批量导入脚本段落
+POST {{baseUrl}}/batch/import
+Content-Type: application/json
+
+{
+  "entity_type": "script_paragraph",
+  "items": [
+    {
+      "code": "SP-BATCH-001",
+      "name": "批量导入段落1",
+      "status": "pending",
+      "responsible": "批量负责人",
+      "deadline": "2026-06-15",
+      "source_channel": "批量渠道",
+      "risk_level": "low"
+    },
+    {
+      "code": "SP-BATCH-002",
+      "name": "批量导入段落2",
+      "status": "pending",
+      "responsible": "批量负责人",
+      "deadline": "2026-06-20",
+      "source_channel": "批量渠道",
+      "risk_level": "medium"
+    }
+  ]
+}
+
+### 批量导入分镜卡（含重复检测）
+POST {{baseUrl}}/batch/import
+Content-Type: application/json
+
+{
+  "entity_type": "storyboard_card",
+  "items": [
+    {
+      "code": "SBC-001",
+      "name": "重复分镜卡测试",
+      "status": "pending",
+      "responsible": "测试负责人",
+      "source_channel": "测试渠道",
+      "risk_level": "low",
+      "conclusion": ""
+    }
+  ]
+}
+
+### 规则配置 API
+
+### 创建规则配置
+POST {{baseUrl}}/rules
+Content-Type: application/json
+
+{
+  "rule_name": "new_rule",
+  "rule_type": "weight",
+  "weight": 0.1,
+  "threshold": 0.0,
+  "version": 1,
+  "active": true
+}
+
+### 获取规则配置列表
+GET {{baseUrl}}/rules?page=1&limit=10
+
+### 获取活跃规则
+GET {{baseUrl}}/rules/active
+
+### 获取指定规则
+GET {{baseUrl}}/rules/name/script_paragraph
+
+### 更新规则配置
+PUT {{baseUrl}}/rules/1
+Content-Type: application/json
+
+{
+  "weight": 0.3,
+  "version": 2
+}
+
+### 审计快照 API
+
+### 获取审计快照列表
+GET {{baseUrl}}/audit?page=1&limit=10
+
+### 获取实体历史记录
+GET {{baseUrl}}/audit/entity/script_paragraph/1/history
+
+### 获取回滚建议
+GET {{baseUrl}}/audit/1/rollback-hint
+
+### Seed 重置 API
+
+### 重置数据库并初始化 seed 数据
+POST {{baseUrl}}/seed/reset
